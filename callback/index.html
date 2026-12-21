@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OAuth callback</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem; max-width: 40rem; }
+    textarea { width: 100%; min-height: 8rem; font-family: ui-monospace, monospace; }
+  </style>
+</head>
+<body>
+  <h1>OAuth callback</h1>
+  <div id="result"></div>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var code = params.get("code");
+      var state = params.get("state");
+      var result = document.getElementById("result");
+      if (!code) {
+        result.textContent = "No code in URL";
+        return;
+      }
+      var box = document.createElement("textarea");
+      box.readOnly = true;
+      box.value = "code=" + code + "\nstate=" + (state == null ? "" : state);
+      result.appendChild(box);
+      box.focus();
+      box.select();
+    })();
+  </script>
+</body>
+</html>
